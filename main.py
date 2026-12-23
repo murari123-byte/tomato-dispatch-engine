@@ -10,8 +10,11 @@ from typing import Optional
 
 app = FastAPI(title="Tomato Live Backend", version="1.0.0")
 
-# Initialize DB tables
-init_db()
+# Initialize DB tables (Wrapped in try/except for serverless cold starts)
+try:
+    init_db()
+except Exception as e:
+    print(f"Skipping init_db on startup: {e}")
 
 # Include routers
 app.include_router(orders.router, prefix="/api")
